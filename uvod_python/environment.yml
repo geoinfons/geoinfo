@@ -1,0 +1,24 @@
+# Окружење за курс Геоинформатика (GIS301)
+# Креирање:  conda env create -f environment.yml
+# Активација: conda activate geoinf
+name: geoinf
+channels:
+  - conda-forge
+  - nodefaults        # не користи Anaconda подразумевани канал
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - ipykernel
+  - numpy
+  - pandas
+  - matplotlib
+  - shapely
+  - pyproj
+  - geopandas
+  - rasterio
+  - folium
+  - mapclassify
+  - osmnx
+  - requests
+  - earthengine-api
+  - geemap
