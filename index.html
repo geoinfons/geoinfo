@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геоинформатика (GIS301)</title>
+<style>
+  :root { --text: #1d1d1b; --muted: #6b6b66; --line: #e4e3df; --accent: #1f5f99; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
+  h1 { font-size: 1.9rem; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 44px; }
+  h2 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t { font-weight: 560; }
+  .d { grid-column: 2; color: var(--muted); font-size: 0.92rem; }
+  .links { grid-row: 1; grid-column: 3; white-space: nowrap; font-size: 0.9rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .links a + a { margin-left: 14px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 560px) {
+    li { grid-template-columns: 2rem 1fr; }
+    .links { grid-row: auto; grid-column: 2; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Геоинформатика</h1>
+  <p class="sub">GIS301 · Природно-математички факултет, Нови Сад</p>
+
+  <h2>Увод у геопросторни Python</h2>
+  <ol id="list"></ol>
+
+  <footer>
+    Notebook-е можете отворити у Google Colab-у (без инсталације) или преузети са
+    <a href="https://github.com/geoinfons/geoinfo/tree/main/uvod_python">GitHub-а</a>
+    и покренути у окружењу <code>geoinf</code>.
+  </footer>
+</main>
+<script>
+  const base = "geoinfons/geoinfo/blob/main/uvod_python/";
+  const items = [
+    ["00", "00_uvod.ipynb", "Увод", "Python, пакети, окружења, Jupyter"],
+    ["01", "01_osnove_pythona.ipynb", "Основе Python-а", "Променљиве, типови, листе, речници, услови, петље, функције, GEE JS ↔ Python"],
+    ["02", "02_numpy_pandas.ipynb", "NumPy, pandas и matplotlib", "Мини DEM, табеле, графикони"],
+    ["03", "03_geoprostorni_paketi.ipynb", "Геопросторни пакети", "shapely, pyproj, GeoPandas, rasterio, folium, geemap"],
+    ["04", "04_api_osm.ipynb", "API и OSM подаци", "JSON, Open-Meteo, Nominatim, Overpass, osmnx"],
+    ["05", "05_obrada_osm.ipynb", "Обрада OSM података", "Филтрирање, измене, класификација, агрегација, тематске карте"],
+    ["06", "06_samoprovera_domaci.ipynb", "Самопровера и домаћи задатак", "Тест и упутство за домаћи"],
+    ["07", "07_CRS_geografski_i_projektovani.ipynb", "Координатни референтни системи", "Географски и пројектовани КРС, UTM 34N, Гаус-Кригер, датум, деформације"],
+    ["—", "domaci_01_sablon.ipynb", "Шаблон за домаћи задатак", "Почетни notebook за домаћи"],
+  ];
+  const ol = document.getElementById("list");
+  for (const [n, file, title, desc] of items) {
+    const li = document.createElement("li");
+    li.innerHTML =
+      `<span class="n">${n}</span><span class="t">${title}</span>` +
+      `<span class="links"><a href="https://colab.research.google.com/github/${base}${file}">Colab</a>` +
+      `<a href="https://github.com/${base}${file}">GitHub</a></span>` +
+      `<span class="d">${desc}</span>`;
+    ol.appendChild(li);
+  }
+</script>
+</body>
+</html>
