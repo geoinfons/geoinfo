@@ -22,6 +22,11 @@
   a:hover { text-decoration: underline; }
   .links a + a { margin-left: 14px; }
   footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  .dl { margin: 48px 0 0; }
+  .dl p { margin: 0 0 10px; }
+  .btn { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; font-weight: 560; }
+  .btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
+  pre { background: #f6f6f4; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 0.85rem; overflow-x: auto; }
   @media (max-width: 560px) {
     li { grid-template-columns: 2rem 1fr; }
     .links { grid-row: auto; grid-column: 2; margin-top: 4px; }
@@ -35,6 +40,16 @@
 
   <h2>Увод у геопросторни Python</h2>
   <ol id="list"></ol>
+
+  <section class="dl">
+    <h2>Сви фајлови за рад на свом рачунару</h2>
+    <p><a class="btn" href="https://github.com/geoinfons/geoinfo/archive/refs/heads/main.zip">Преузми све (ZIP)</a></p>
+    <p>Распакујте ZIP датотеку. Notebook-и, слике, подаци и <code>environment.yml</code> налазе се у фасцикли <code>geoinfo-main\uvod_python</code>. Затим у програму Anaconda Prompt (потребна је Miniconda, видети notebook 00) покрените команде испод. Друга команда је потребна само први пут.</p>
+<pre>cd /d путања\до\geoinfo-main\uvod_python
+conda env create -f environment.yml
+conda activate geoinf
+jupyter lab</pre>
+  </section>
 
   <footer>
     Notebook-е можете отворити у Google Colab-у (без инсталације) или преузети са
@@ -61,7 +76,8 @@
     li.innerHTML =
       `<span class="n">${n}</span><span class="t">${title}</span>` +
       `<span class="links"><a href="https://colab.research.google.com/github/${base}${file}">Colab</a>` +
-      `<a href="https://github.com/${base}${file}">GitHub</a></span>` +
+      `<a href="https://github.com/${base}${file}">GitHub</a>` +
+      `<a href="uvod_python/${file}" download>Преузми</a></span>` +
       `<span class="d">${desc}</span>`;
     ol.appendChild(li);
   }
