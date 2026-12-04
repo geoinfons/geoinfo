@@ -24,7 +24,7 @@ conda activate geoinf
 jupyter lab
 ```
 
-Окружење се прави само први пут: `conda env create -f environment.yml` (notebook 00).
+Miniconda и окружење `geoinf` инсталирају се само први пут, према упутству [instalacija_miniconda.md](instalacija_miniconda.md).
 
 **У Google Colab-у:** кликните дугме *Open in Colab* на врху notebook-а. Инсталација није потребна, а пакети који недостају инсталирају се у првој ћелији.
 
