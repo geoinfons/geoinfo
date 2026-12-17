@@ -1,0 +1,21 @@
+name: Preuzimanje slika
+on:
+  push:
+    branches: [daljinska-detekcija]
+    paths: ['daljinska_detekcija/slike.json', '.github/workflows/slike.yml', 'daljinska_detekcija/preuzmi_slike.py']
+permissions:
+  contents: write
+jobs:
+  slike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python daljinska_detekcija/preuzmi_slike.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A daljinska_detekcija/slike daljinska_detekcija/izvestaj.txt
+          git diff --cached --quiet || git commit -m "Slike za modul Daljinska detekcija"
+          git push
