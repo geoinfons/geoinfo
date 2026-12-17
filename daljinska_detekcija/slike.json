@@ -220,5 +220,6 @@
  "s6b": "https://commons.wikimedia.org/wiki/Special:FilePath/Sentinel-6B%20in%20Orbit%20Around%20Earth%20(PIA26803).jpg?width=1280",
  "planet_2019": "https://geoinfons.github.io/geoinfo/daljinska_detekcija/slike/planet_2019.jpg",
  "planet_felikstou": "https://commons.wikimedia.org/wiki/Special:FilePath/Port%20of%20Felixstowe%20with%20PlanetScope%2C%20UK%20(51330741660).png?width=1280",
- "skysat_boston": "https://commons.wikimedia.org/wiki/Special:FilePath/Boston%20Common%20and%20Public%20Garden%20SkySat%20SSC3%2020170730.png?width=1280"
+ "skysat_boston": "https://commons.wikimedia.org/wiki/Special:FilePath/Boston%20Common%20and%20Public%20Garden%20SkySat%20SSC3%2020170730.png?width=1280",
+ "plavi_mramor": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2026-06-21&BBOX=-90,-180,90,180&CRS=EPSG:4326&LAYERS=BlueMarble_ShadedRelief_Bathymetry&FORMAT=image/jpeg&WIDTH=1280&HEIGHT=640"
 }
