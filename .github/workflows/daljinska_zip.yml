@@ -1,0 +1,19 @@
+name: ZIP modula Daljinska detekcija
+on:
+  push:
+    branches: [main]
+    paths: ['daljinska_detekcija/**', '.github/workflows/daljinska_zip.yml']
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i '/<p class="web">/d' daljinska_detekcija/index.html
+          zip -qr daljinska_detekcija.zip daljinska_detekcija
+          gh release view daljinska-detekcija >/dev/null 2>&1 || gh release create daljinska-detekcija --title "Даљинска детекција" --notes "Модул за рад без интернета: распакујте ZIP и отворите index.html." --target main
+          gh release upload daljinska-detekcija daljinska_detekcija.zip --clobber
