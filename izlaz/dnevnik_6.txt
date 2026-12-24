@@ -1,0 +1,30 @@
+===== n_priprema.py
+ulice [1461, 2399, 174, 276, 61]
+name   
+Дунав      1
+Дунавац    1
+Name: count, dtype: int64
+Dunav 7310.937273607349
+{'apoteka': 150, 'skola': 56, 'bolnica': 10, 'vatrogasci': 2, 'vrtic': 57, 'kafe': 216, 'restoran': 236, 'muzej': 11, 'stajaliste': 417, 'biblioteka': 15, 'pumpa': 42, 'igraliste': 192, 'prodavnica': 113}
+mreza 13762 20634
+zgrade 4395 769 ['id', 'geometry', 'building', 'building:levels', 'height', 'name']
+Srbija 168 17442
+en 19
+   0 (10, 2) ['Municipalities and cities of Serbia Општ', 'Municipalities and cities of Serbia Општ']
+   2 (117, 6) ['No.[8]', 'Emblem', 'Municipality', 'Administrative district', 'Area [km2]', 'Population[9]']
+   3 (51, 8) ['No.[8]', 'Crest', 'City', 'District', 'Crest.1', 'City municipality', 'Area [Km²]', 'Population']
+   5 (20, 3) ['vteMunicipalities and cities of Serbia', 'vteMunicipalities and cities of Serbia.1', 'Unnamed: 2']
+   11 (19, 2) ['vteSerbia\xa0articles', 'vteSerbia\xa0articles.1']
+sr 3
+   0 (46, 6) ['Грб', 'Назив града/општине', 'Површина y km2[1]', 'Становништво  (2022)[2]', 'Број насеља[1]', 'Управни округ']
+   1 (111, 7) ['Грб', 'Назив града/општине/ градске општине', 'Назив града/општине/ градске општине.1', 'Површина y km2[1]', 'Становништво  (2022)[2]', 'Број насеља[1]', 'Управни округ']
+   2 (30, 6) ['Грб', 'Назив града/општине', 'Површина y km2[1]', 'Становништво  (2024)[3]', 'Број насеља[1]', 'Управни округ']
+sr2 1
+en2 ImportError('`Import beautifulsoup4` failed.  Use pip, conda, or your preferred package management tool to install the beautifulsoup4 package.')
+en3 7
+   1 (18, 6) ['Unnamed: 0', 'Unnamed: 1', 'Municipality', 'Area [km2]', '2022 census', '2017 estimate[2]']
+   2 (13, 9) ['Quarter', '1883', '1890', '1895', '1900', '1905', '1910', '1921', '1931']
+   4 (14, 2) ['Raions', '1948[16]']
+   6 (35, 8) ['Municipality', '1953', '1961', '1971', '1981', '1991', '2002', '2011']
+en4 ImportError('`Import beautifulsoup4` failed.  Use pip, conda, or your preferred package management tool to install the beautifulsoup4 package.')
+----- n_priprema.py 12 s
