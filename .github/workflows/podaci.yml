@@ -1,0 +1,22 @@
+name: Podaci za nova poglavlja
+on:
+  push:
+    branches: [nova-poglavlja]
+    paths: ['alat/**']
+permissions:
+  contents: write
+jobs:
+  podaci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q geopandas rasterio osmnx pystac-client planetary-computer requests pillow scipy scikit-learn openpyxl pyproj shapely networkx pyarrow
+      - run: python alat/pokreni.py 2>&1 | tee izlaz/dnevnik.txt
+      - if: always()
+        run: |
+          git config user.name geoinfons
+          git config user.email geoinfons@users.noreply.github.com
+          git add izlaz && git commit -qm "izlaz" && git pull -q --rebase origin nova-poglavlja && git push -q origin HEAD:nova-poglavlja
