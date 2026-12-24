@@ -1,1 +1,1 @@
-a_granice.py b_gtfs.py c_reke.py d_dem.py f_s2.py g_svet.py e_osm.py
+j_slike.py m_scena.py k_aef.py

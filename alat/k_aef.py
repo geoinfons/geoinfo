@@ -7,9 +7,9 @@ os.environ['AWS_NO_SIGN_REQUEST']='YES'
 for u in ('https://data.source.coop/tge-labs/aef/v1/annual/aef_index.parquet','https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/aef_index.parquet'):
     r=requests.get(u,timeout=300);print(u,r.status_code,len(r.content))
     if r.ok: open('/tmp/i.parquet','wb').write(r.content);break
-g=gpd.read_parquet('/tmp/i.parquet');print(g.shape,list(g.columns));print(g.drop(columns='geometry').head(3).to_string())
+g=gpd.read_parquet('/tmp/i.parquet');print(g.shape,list(g.columns));g=g[(g.wgs84_west<19.95)&(g.wgs84_east>19.74)&(g.wgs84_south<45.31)&(g.wgs84_north>45.19)];print(g.drop(columns=['geom','geom_bbox']).to_string()[:4000])
 b=(19.74,45.19,19.95,45.31)
-s=g[g.intersects(box(*b))];print(s.drop(columns='geometry').to_string()[:3000]);s.drop(columns='geometry').to_csv('izlaz/aef_idx.csv')
+s=g
 y=s[s.year==s.year.max()] if 'year' in s else s
 t=Transformer.from_crs(4326,32634,always_xy=True);x0,y0=t.transform(b[0],b[1]);x1,y1=t.transform(b[2],b[3]);W=420;H=round(W*(y1-y0)/(x1-x0));T=from_bounds(x0,y0,x1,y1,W,H)
 o=np.zeros((64,H,W),'float32')
