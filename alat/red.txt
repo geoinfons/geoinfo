@@ -1,1 +1,1 @@
-h_trazi.py
+j_slike.py i_zivo.py l_dodatno.py k_aef.py
