@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: pip install -q geopandas rasterio osmnx pystac-client planetary-computer requests pillow scipy scikit-learn openpyxl pyproj shapely networkx pyarrow
+      - run: pip install -q geopandas rasterio osmnx pystac-client planetary-computer requests pillow scipy scikit-learn openpyxl pyproj shapely networkx pyarrow lxml html5lib topojson
       - run: python alat/pokreni.py 2>&1 | tee izlaz/dnevnik.txt
       - if: always()
         run: |

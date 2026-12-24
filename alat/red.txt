@@ -1,1 +1,1 @@
-j_slike.py m_scena.py k_aef.py
+n_priprema.py
