@@ -1,1 +1,1 @@
-n_priprema.py
+o_ns10.py
