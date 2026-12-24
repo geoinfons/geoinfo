@@ -1,0 +1,37 @@
+===== j_slike.py
+eniac ['Unknown authorUnknown author', 'Public domain']
+stapici ['Unknown authorUnknown author', 'Public domain']
+tvrdjava ['Acilim13', 'CC BY-SA 3.0']
+fruska ['Ванилица', 'CC BY-SA 4.0']
+street_view ['Kowloonese at English Wikipedia', 'Public domain']
+kisomer ['Martin Hipangwa', 'CC BY-SA 4.0']
+vetar ['NASA Scientific Visualization Studio', 'Public domain']
+aerosoli ['NASA Goddard', 'Public domain']
+----- j_slike.py 21 s
+===== m_scena.py
+[('S2A_MSIL2A_20260629T094121_R036_T34TDR_20260629T161710', 0.001679, 0.218904), ('S2B_MSIL2A_20260811T094029_R036_T34TDR_20260811T120742', 0.000738, 0.242985), ('S2A_MSIL2A_20260729T094121_R036_T34TDR_20260729T161811', 0.001135, 0.275102), ('S2C_MSIL2A_20260816T094031_R036_T34TDR_20260816T131709', 0.001803, 0.277259)]
+----- m_scena.py 4 s
+===== k_aef.py
+https://data.source.coop/tge-labs/aef/v1/annual/aef_index.parquet 200 77829744
+(302466, 16) ['fid', 'crs', 'path', 'year', 'utm_zone', 'utm_west', 'utm_south', 'utm_east', 'utm_north', 'wgs84_west', 'wgs84_south', 'wgs84_east', 'wgs84_north', 'geom', 'geom_bbox', 'location']
+          fid         crs                                                                                                              path  year utm_zone  utm_west  utm_south  utm_east  utm_north  wgs84_west  wgs84_south  wgs84_east  wgs84_north                                                                                                                 location
+211053  94820  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2025/34N/xhvl4sk5uyqanfotg-0000008192-0000008192.tiff  2025      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2025/34N/xhvl4sk5uyqanfotg-0000008192-0000008192.tiff
+211054  94095  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2024/34N/x80nk58wher4175my-0000008192-0000008192.tiff  2024      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2024/34N/x80nk58wher4175my-0000008192-0000008192.tiff
+211055  93370  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2023/34N/xasmmjkmuk1lep5do-0000008192-0000008192.tiff  2023      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2023/34N/xasmmjkmuk1lep5do-0000008192-0000008192.tiff
+211056  89745  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2018/34N/x1y369bnpef9yc7dq-0000008192-0000008192.tiff  2018      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2018/34N/x1y369bnpef9yc7dq-0000008192-0000008192.tiff
+211057  89020  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2017/34N/x1zqb1vwq7cwzqc67-0000008192-0000008192.tiff  2017      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2017/34N/x1zqb1vwq7cwzqc67-0000008192-0000008192.tiff
+211058  90470  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2019/34N/x8xa4dxfvwle0yudb-0000008192-0000008192.tiff  2019      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2019/34N/x8xa4dxfvwle0yudb-0000008192-0000008192.tiff
+211059  91195  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2020/34N/xjuwdm3ocbd0cxska-0000008192-0000008192.tiff  2020      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2020/34N/xjuwdm3ocbd0cxska-0000008192-0000008192.tiff
+211060  91920  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2021/34N/xhqgs1tae85s397gr-0000008192-0000008192.tiff  2021      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2021/34N/xhqgs1tae85s397gr-0000008192-0000008192.tiff
+211061  92645  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2022/34N/xk2yn0c33uxk3opap-0000008192-0000008192.tiff  2022      34N  418080.0  4997120.0  500000.0  5079040.0   19.944699    45.122802    21.00000    45.864926  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2022/34N/xk2yn0c33uxk3opap-0000008192-0000008192.tiff
+211089  94723  EPSG:32634  s3://us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2025/34N/xhvl4sk5uyqanfotg-0000008192-0000000000.tiff  2025      34N  336160.0  4997120.0  418080.0  5079040.0   18.889942    45.108558    19.95838    45.860053  VRT://vsis3/us-west-2.opendata.source.coop/tge-labs/aef/v1/annual/2025/3
+https://data.source.coop/tge-labs/aef/v1/annual/2025/34N/xhvl4sk5uyqanfotg-0000008192-0000008192.tiff
+(8192, 8192) 64 int8 EPSG:32634 [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] | 10.00, 0.00, 418080.00|
+| 0.00, 10.00, 4997120.00|
+| 0.00, 0.00, 1.00|
+https://data.source.coop/tge-labs/aef/v1/annual/2025/34N/xhvl4sk5uyqanfotg-0000008192-0000000000.tiff
+(8192, 8192) 64 int8 EPSG:32634 [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] | 10.00, 0.00, 336160.00|
+| 0.00, 10.00, 4997120.00|
+| 0.00, 0.00, 1.00|
+-94.0 90.0 9.356962481962482e-05
+----- k_aef.py 108 s
