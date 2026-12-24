@@ -12,15 +12,15 @@ def rd(h,G,rs):
 A={'ns':((19.74,45.19,19.95,45.31),420),'fruska':((19.55,45.08,19.92,45.22),640),'kopaonik':((20.70,43.18,20.95,43.36),640),'uvac':((19.88,43.35,20.05,43.50),512)}
 for n,(b,W) in A.items():
     G=grid(b,W);it=[]
-    for per in ('2026-06-15/2026-08-31','2025-06-15/2025-08-31'):
-        s=list(c.search(collections=['sentinel-2-l2a'],bbox=b,datetime=per,query={'eo:cloud_cover':{'lt':8}}).items())
-        s.sort(key=lambda i:i.properties['eo:cloud_cover'])
-        for i in s[:12]:
-            t=rd(i.assets['B04'].href,G,Resampling.average)
-            if (t>0).mean()>.999: it=[i];break
+    for per in ('2026-06-15/2026-09-10','2025-06-15/2025-09-10'):
+        s=list(c.search(collections=['sentinel-2-l2a'],bbox=b,datetime=per,query={'eo:cloud_cover':{'lt':10}}).items())
+        s.sort(key=lambda i:i.properties['eo:cloud_cover']);D={}
+        for i in s: D.setdefault((i.datetime.date(),i.properties.get('sat:relative_orbit')),[]).append(i)
+        for k,v in sorted(D.items(),key=lambda q:np.mean([i.properties['eo:cloud_cover'] for i in q[1]])):
+            t=np.max([rd(i.assets['B04'].href,G,Resampling.average) for i in v],0);print(n,k,len(v),(t>0).mean())
+            if (t>0).mean()>.998: it=v;break
         if it: break
-    i=it[0];print(n,i.id,i.properties['eo:cloud_cover'],'piksel',G[3])
     B=['B02','B03','B04','B08','B11','B12'] if n=='ns' else ['B02','B03','B04']
-    x=np.stack([rd(i.assets[k].href,G,Resampling.average) for k in B]);x=np.clip(x-1000,0,None);print([np.percentile(q,[1,50,99]).round() for q in x]);np.savez_compressed(f'izlaz/s2_{n}.npz',x=x.astype('uint16'),id=i.id)
+    print(n,[i.id for i in it],G[3]);x=np.stack([np.max([rd(i.assets[k].href,G,Resampling.average) for i in it],0) for k in B]);x=np.clip(x-1000,0,None);np.savez_compressed(f'izlaz/s2_{n}.npz',x=x.astype('uint16'),id=it[0].id)
     if n=='ns':
         w=[k for k in c.search(collections=['esa-worldcover'],bbox=b).items()];w.sort(key=lambda k:str(k.datetime or k.properties.get('start_datetime')));print([k.id for k in w]);np.save('izlaz/wc_ns.npy',rd(w[-1].assets['map'].href,G,Resampling.mode).astype('uint8'))

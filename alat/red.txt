@@ -1,1 +1,1 @@
-j_slike.py i_zivo.py l_dodatno.py k_aef.py
+a_granice.py b_gtfs.py c_reke.py d_dem.py f_s2.py g_svet.py e_osm.py

@@ -4,7 +4,7 @@ from rasterio.warp import reproject,Resampling,transform_bounds
 from rasterio.transform import from_bounds
 from pyproj import Transformer
 def u(la,lo): return f'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{la:02d}_00_E{lo:03d}_00_DEM/Copernicus_DSM_COG_10_N{la:02d}_00_E{lo:03d}_00_DEM.tif'
-A={'fruska':(45.08,19.55,45.22,19.92,400),'vrsac':(45.05,21.28,45.22,21.60,320),'kopaonik':(43.18,20.70,43.36,20.95,320),'rtanj':(43.72,21.82,43.84,21.98,300),'djerdap':(44.55,22.20,44.72,22.55,320),'uvac':(43.35,19.88,43.50,20.05,300)}
+A={'ns':(45.19,19.74,45.31,19.95,420),'fruska':(45.08,19.55,45.22,19.92,400),'vrsac':(45.05,21.28,45.22,21.60,320),'kopaonik':(43.18,20.70,43.36,20.95,320),'rtanj':(43.72,21.82,43.84,21.98,300),'djerdap':(44.55,22.20,44.72,22.55,320),'uvac':(43.35,19.88,43.50,20.05,300)}
 for n,(a,b,c,d,W) in A.items():
     t=Transformer.from_crs(4326,32634,always_xy=True);x0,y0=t.transform(b,a);x1,y1=t.transform(d,c);H=round(W*(y1-y0)/(x1-x0));T=from_bounds(x0,y0,x1,y1,W,H)
     o=np.full((H,W),np.nan,'float32')

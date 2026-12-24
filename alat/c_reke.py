@@ -1,6 +1,9 @@
 import geopandas as gpd,requests,zipfile,io
-u='https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip'
-r=requests.get(u,timeout=600);print(r.status_code,len(r.content));open('/tmp/hr.zip','wb').write(r.content);zipfile.ZipFile('/tmp/hr.zip').extractall('/tmp/hr')
+u=['https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip','https://data.hydrosheds.org/file/hydrorivers/HydroRIVERS_v10_eu_shp.zip','https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu.gdb.zip']
+for q in u:
+    r=requests.get(q,timeout=900,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36','Referer':'https://www.hydrosheds.org/products/hydrorivers','Accept':'*/*'});print(q,r.status_code,len(r.content))
+    if r.ok: break
+open('/tmp/hr.zip','wb').write(r.content);zipfile.ZipFile('/tmp/hr.zip').extractall('/tmp/hr')
 import glob;f=glob.glob('/tmp/hr/**/*.shp',recursive=True)[0]
 g=gpd.read_file(f,bbox=(8,42,30.5,50.6));print(g.shape,list(g.columns));print(g.drop(columns='geometry').head(3).to_string())
 d=g[g.NEXT_DOWN==0].sort_values('UPLAND_SKM',ascending=False).head(3);print(d.drop(columns='geometry').to_string())
